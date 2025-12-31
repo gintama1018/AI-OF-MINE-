@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANYA Desktop Mate</title>
+    <link rel="stylesheet" href="styles/character.css">
+</head>
+<body>
+    <div id="desktop-mate">
+        <!-- Character Container -->
+        <div id="character-container" draggable="true">
+            <!-- Animated Character -->
+            <div id="character" class="idle">
+                <div class="character-face">
+                    <div class="eyes">
+                        <div class="eye left"></div>
+                        <div class="eye right"></div>
+                    </div>
+                    <div class="mouth"></div>
+                </div>
+                <div class="character-body">
+                    <div class="body-glow"></div>
+                </div>
+            </div>
+            
+            <!-- Voice Visualizer -->
+            <div id="voice-visualizer" class="hidden">
+                <div class="wave"></div>
+                <div class="wave"></div>
+                <div class="wave"></div>
+            </div>
+
+            <!-- Status Badge -->
+            <div id="status-badge">
+                <span id="status-text">Ready</span>
+            </div>
+        </div>
+
+        <!-- Chat Bubble (appears when character talks) -->
+        <div id="chat-bubble" class="hidden">
+            <div class="bubble-content">
+                <p id="bubble-text"></p>
+            </div>
+            <div class="bubble-tail"></div>
+        </div>
+
+        <!-- Quick Action Menu (right-click) -->
+        <div id="quick-menu" class="hidden">
+            <div class="menu-section-title">🎵 Media</div>
+            <div class="menu-item" data-action="music">
+                <span class="icon">�</span>
+                <span class="label">Play Music</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">🚀 Apps</div>
+            <div class="menu-item" data-action="open-chrome">
+                <span class="icon">�</span>
+                <span class="label">Open Chrome</span>
+            </div>
+            <div class="menu-item" data-action="open-notepad">
+                <span class="icon">📝</span>
+                <span class="label">Open Notepad</span>
+            </div>
+            <div class="menu-item" data-action="open-calculator">
+                <span class="icon">�</span>
+                <span class="label">Open Calculator</span>
+            </div>
+            <div class="menu-item" data-action="open-vscode">
+                <span class="icon">�</span>
+                <span class="label">Open VS Code</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">⚙️ System</div>
+            <div class="menu-item" data-action="volume-up">
+                <span class="icon">🔊</span>
+                <span class="label">Volume Up</span>
+            </div>
+            <div class="menu-item" data-action="volume-down">
+                <span class="icon">�</span>
+                <span class="label">Volume Down</span>
+            </div>
+            <div class="menu-item" data-action="screenshot">
+                <span class="icon">📸</span>
+                <span class="label">Screenshot</span>
+            </div>
+            <div class="menu-item" data-action="lock">
+                <span class="icon">🔒</span>
+                <span class="label">Lock PC</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">💬 Communication</div>
+            <div class="menu-item" data-action="whatsapp">
+                <span class="icon">💬</span>
+                <span class="label">WhatsApp</span>
+            </div>
+            
+            <div class="menu-divider"></div>
+            <div class="menu-section-title">🤖 AI</div>
+            <div class="menu-item" data-action="voice">
+                <span class="icon">🎤</span>
+                <span class="label">Voice Command</span>
+            </div>
+            <div class="menu-item" data-action="chat">
+                <span class="icon">💭</span>
+                <span class="label">Open Chat</span>
+            </div>
+            <div class="menu-item" data-action="files">
+                <span class="icon">📁</span>
+                <span class="label">Search Files</span>
+            </div>
+            <div class="menu-item" data-action="code">
+                <span class="icon">⌨️</span>
+                <span class="label">Execute Code</span>
+            </div>
+        </div>
+
+        <!-- Chat Window (expandable) -->
+        <div id="chat-window" class="hidden">
+            <div class="chat-header">
+                <h3>💬 ANANYA AI</h3>
+                <div class="chat-controls">
+                    <button id="minimize-chat">−</button>
+                    <button id="close-chat">✕</button>
+                </div>
+            </div>
+            <div class="chat-messages" id="chat-messages">
+                <!-- Messages will be added here -->
+            </div>
+            <div class="chat-input-container">
+                <input type="text" id="chat-input" placeholder="Ask me anything..." />
+                <button id="send-message">Send</button>
+            </div>
+        </div>
+
+        <!-- System Stats Display -->
+        <div id="stats-display" class="hidden">
+            <div class="stat-item">
+                <span class="stat-label">CPU</span>
+                <span class="stat-value" id="cpu-stat">--</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">RAM</span>
+                <span class="stat-value" id="ram-stat">--</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="renderer.js"></script>
+</body>
+</html>

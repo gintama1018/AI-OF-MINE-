@@ -1,0 +1,379 @@
+/* ============================================
+   QUICK WIN FEATURES STYLES
+   ============================================ */
+
+.quick-widget {
+    position: fixed;
+    background: rgba(0, 20, 40, 0.95);
+    border: 2px solid var(--primary-color, #00ffff);
+    border-radius: 10px;
+    padding: 15px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+    z-index: 999;
+    animation: widgetSlide 0.3s ease-out;
+}
+
+@keyframes widgetSlide {
+    from {
+        transform: translateY(-20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Weather Widget */
+.weather-widget {
+    top: 80px;
+    right: 250px;
+    text-align: center;
+    min-width: 120px;
+}
+
+.widget-icon {
+    font-size: 32px;
+    margin-bottom: 5px;
+}
+
+.widget-temp {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color, #00ffff);
+    text-shadow: 0 0 10px var(--primary-color, #00ffff);
+}
+
+.widget-location {
+    font-size: 10px;
+    color: rgba(0, 255, 255, 0.7);
+    letter-spacing: 1px;
+}
+
+/* News Ticker */
+.news-ticker {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 35px;
+    background: rgba(0, 20, 40, 0.95);
+    border-top: 2px solid var(--primary-color, #00ffff);
+    display: flex;
+    align-items: center;
+    z-index: 998;
+    overflow: hidden;
+}
+
+.news-ticker-label {
+    padding: 0 20px;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    color: var(--primary-color, #00ffff);
+    background: rgba(0, 255, 255, 0.2);
+    height: 100%;
+    display: flex;
+    align-items: center;
+    border-right: 2px solid var(--primary-color, #00ffff);
+}
+
+.news-ticker-content {
+    flex: 1;
+    overflow: hidden;
+}
+
+.news-ticker-items {
+    display: flex;
+    gap: 50px;
+    animation: tickerScroll 60s linear infinite;
+    white-space: nowrap;
+    color: rgba(0, 255, 255, 0.9);
+    font-size: 12px;
+    padding: 0 20px;
+}
+
+@keyframes tickerScroll {
+    0% { transform: translateX(100%); }
+    100% { transform: translateX(-100%); }
+}
+
+/* Timer Widget */
+.timer-widget {
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    min-width: 200px;
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 48px;
+    font-weight: bold;
+    color: var(--primary-color, #00ffff);
+    text-shadow: 0 0 20px var(--primary-color, #00ffff);
+    font-family: 'Courier New', monospace;
+}
+
+.timer-cancel {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    background: none;
+    border: 1px solid #ff4444;
+    color: #ff4444;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+}
+
+.timer-notification {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 20, 40, 0.98);
+    border: 3px solid var(--primary-color, #00ffff);
+    border-radius: 15px;
+    padding: 40px;
+    text-align: center;
+    z-index: 10000;
+    box-shadow: 0 0 50px rgba(0, 255, 255, 0.8);
+    animation: notificationPulse 0.5s ease-out;
+}
+
+@keyframes notificationPulse {
+    0% { transform: translate(-50%, -50%) scale(0.8); }
+    50% { transform: translate(-50%, -50%) scale(1.1); }
+    100% { transform: translate(-50%, -50%) scale(1); }
+}
+
+/* Stopwatch Widget */
+.stopwatch-widget {
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+}
+
+.stopwatch-display {
+    font-size: 24px;
+    font-weight: bold;
+    color: var(--primary-color, #00ffff);
+    text-shadow: 0 0 10px var(--primary-color, #00ffff);
+    font-family: 'Courier New', monospace;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+.stopwatch-controls {
+    display: flex;
+    gap: 5px;
+}
+
+.stopwatch-btn {
+    padding: 5px 10px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+    transition: all 0.3s ease;
+}
+
+.stopwatch-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+}
+
+/* Calculator */
+.calculator {
+    max-width: 300px;
+    margin: 0 auto;
+}
+
+.calc-display {
+    width: 100%;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    font-size: 32px;
+    text-align: right;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-family: 'Courier New', monospace;
+}
+
+.calc-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+.calc-btn {
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(0, 255, 255, 0.3);
+    color: var(--primary-color, #00ffff);
+    font-size: 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.calc-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: var(--primary-color, #00ffff);
+    transform: scale(1.05);
+}
+
+.calc-equals {
+    background: rgba(0, 255, 255, 0.2);
+    border-color: var(--primary-color, #00ffff);
+}
+
+.calc-clear {
+    background: rgba(255, 68, 68, 0.2);
+    border-color: #ff4444;
+    color: #ff4444;
+}
+
+/* Clipboard Manager */
+.clipboard-manager {
+    max-height: 400px;
+    overflow-y: auto;
+}
+
+.clipboard-item {
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 8px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.clipboard-item:hover {
+    border-color: var(--primary-color, #00ffff);
+    background: rgba(0, 255, 255, 0.1);
+    transform: translateX(5px);
+}
+
+.clipboard-text {
+    flex: 1;
+    color: rgba(0, 255, 255, 0.9);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.clipboard-copy {
+    background: none;
+    border: 1px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    padding: 5px 10px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 10px;
+    white-space: nowrap;
+}
+
+/* DND Indicator */
+.dnd-indicator {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(255, 68, 68, 0.95);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: bold;
+    z-index: 10000;
+    box-shadow: 0 0 20px rgba(255, 68, 68, 0.5);
+    animation: dndPulse 2s ease-in-out infinite;
+}
+
+@keyframes dndPulse {
+    0%, 100% { opacity: 0.8; }
+    50% { opacity: 1; }
+}
+
+/* Quick Toast */
+.quick-toast {
+    position: fixed;
+    bottom: 50px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 20, 40, 0.95);
+    border: 2px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    padding: 15px 25px;
+    border-radius: 8px;
+    font-size: 14px;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    animation: toastFade 3s ease-in-out;
+    z-index: 10000;
+}
+
+@keyframes toastFade {
+    0% {
+        transform: translateX(-50%) translateY(20px);
+        opacity: 0;
+    }
+    10%, 90% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-20px);
+        opacity: 0;
+    }
+}
+
+/* Quick Button Style */
+.quick-btn {
+    padding: 10px 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    border-radius: 8px;
+    cursor: pointer;
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    transition: all 0.3s ease;
+}
+
+.quick-btn:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: translateY(-2px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.5);
+}
+
+/* Translate Container */
+.translate-container {
+    padding: 10px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .weather-widget {
+        top: 60px;
+        right: 10px;
+    }
+    
+    .news-ticker {
+        height: 30px;
+    }
+    
+    .news-ticker-items {
+        font-size: 10px;
+    }
+}

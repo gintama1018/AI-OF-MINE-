@@ -1,0 +1,271 @@
+/* ============================================
+   ARC REACTOR STYLES - IRON MAN MOVIE EDITION
+   ============================================ */
+
+.arc-reactor {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 500px;
+    height: 500px;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    z-index: 1;
+    filter: drop-shadow(0 0 60px rgba(0, 255, 255, 0.8));
+    animation: reactorFloat 6s ease-in-out infinite;
+}
+
+.arc-reactor:hover {
+    transform: translate(-50%, -50%) scale(1.15);
+    filter: drop-shadow(0 0 100px rgba(0, 255, 255, 1));
+}
+
+.arc-reactor:active {
+    transform: translate(-50%, -50%) scale(0.95);
+    transition: all 0.1s ease;
+}
+
+/* Main Core - Glowing Energy Center */
+.reactor-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 140px;
+    height: 140px;
+    background: radial-gradient(circle at 30% 30%, 
+        #ffffff 0%,
+        #00ffff 20%,
+        #0099ff 40%,
+        #0066ff 70%,
+        #003399 100%);
+    border-radius: 50%;
+    box-shadow: 
+        0 0 20px #ffffff,
+        0 0 40px #00ffff,
+        0 0 80px #00ffff,
+        0 0 120px #0088ff,
+        0 0 160px #0066ff,
+        inset 0 0 30px #0088ff,
+        inset 0 0 60px #003399;
+    animation: coreEnergy 2s ease-in-out infinite, corePulse 4s ease-in-out infinite;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Energy Waves inside Core */
+.reactor-core::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 60%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.8), transparent 70%);
+    border-radius: 50%;
+    animation: energyWave 3s ease-in-out infinite;
+}
+
+/* Core Reflection */
+.reactor-core::after {
+    content: '';
+    position: absolute;
+    top: 20%;
+    left: 20%;
+    width: 40%;
+    height: 40%;
+    background: radial-gradient(ellipse at 30% 30%, 
+        rgba(255, 255, 255, 0.9), 
+        transparent 60%);
+    border-radius: 50%;
+    transform: rotate(-45deg);
+    animation: coreReflection 5s ease-in-out infinite;
+}
+
+/* Enhanced Rings with Segments */
+.reactor-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 4px solid rgba(0, 255, 255, 0.6);
+    border-radius: 50%;
+    animation: rotate 10s linear infinite;
+    box-shadow: 
+        0 0 10px rgba(0, 255, 255, 0.5),
+        inset 0 0 10px rgba(0, 255, 255, 0.3);
+}
+
+/* Ring 1 - Inner Ring with Segments */
+.reactor-ring:nth-child(2) { 
+    width: 200px; 
+    height: 200px; 
+    animation: rotate 8s linear infinite;
+    border-width: 3px;
+    border-style: dashed;
+    border-spacing: 10px;
+    background: conic-gradient(
+        from 0deg,
+        transparent 0deg 30deg,
+        rgba(0, 255, 255, 0.2) 30deg 60deg,
+        transparent 60deg 90deg,
+        rgba(0, 255, 255, 0.2) 90deg 120deg,
+        transparent 120deg 150deg,
+        rgba(0, 255, 255, 0.2) 150deg 180deg,
+        transparent 180deg 210deg,
+        rgba(0, 255, 255, 0.2) 210deg 240deg,
+        transparent 240deg 270deg,
+        rgba(0, 255, 255, 0.2) 270deg 300deg,
+        transparent 300deg 330deg,
+        rgba(0, 255, 255, 0.2) 330deg 360deg
+    );
+}
+
+/* Ring 2 - Middle Ring */
+.reactor-ring:nth-child(3) { 
+    width: 270px; 
+    height: 270px; 
+    animation: rotateReverse 12s linear infinite;
+    border-width: 3px;
+    border-color: rgba(0, 200, 255, 0.5);
+    background: radial-gradient(
+        circle,
+        transparent 48%,
+        rgba(0, 255, 255, 0.1) 48%,
+        rgba(0, 255, 255, 0.1) 52%,
+        transparent 52%
+    );
+}
+
+/* Ring 3 - Outer Ring with Energy Bars */
+.reactor-ring:nth-child(4) { 
+    width: 340px; 
+    height: 340px; 
+    animation: rotate 15s linear infinite;
+    border-width: 2px;
+    background: repeating-conic-gradient(
+        from 0deg,
+        transparent 0deg 10deg,
+        rgba(0, 255, 255, 0.15) 10deg 11deg,
+        transparent 11deg 20deg
+    );
+}
+
+/* Ring 4 - Outer Energy Field */
+.reactor-ring:nth-child(5) { 
+    width: 420px; 
+    height: 420px; 
+    animation: rotateReverse 20s linear infinite, pulseRing 4s ease-in-out infinite;
+    border-width: 1px;
+    border-color: rgba(0, 150, 255, 0.4);
+    background: radial-gradient(
+        circle,
+        transparent 49%,
+        rgba(0, 255, 255, 0.05) 49%,
+        rgba(0, 255, 255, 0.05) 51%,
+        transparent 51%
+    );
+}
+
+/* Energy Particles */
+.reactor-ring:nth-child(6) {
+    width: 480px;
+    height: 480px;
+    border: none;
+    animation: rotateReverse 25s linear infinite;
+    background: repeating-radial-gradient(
+        circle at 50% 50%,
+        transparent 0px 3px,
+        rgba(0, 255, 255, 0.3) 3px 4px,
+        transparent 4px 40px
+    );
+}
+
+/* Keyframe Animations */
+@keyframes reactorFloat {
+    0%, 100% {
+        transform: translate(-50%, -50%) translateY(0px);
+    }
+    50% {
+        transform: translate(-50%, -50%) translateY(-10px);
+    }
+}
+
+@keyframes coreEnergy {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 
+            0 0 20px #ffffff,
+            0 0 40px #00ffff,
+            0 0 80px #00ffff,
+            0 0 120px #0088ff,
+            0 0 160px #0066ff,
+            inset 0 0 30px #0088ff,
+            inset 0 0 60px #003399;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.15);
+        box-shadow: 
+            0 0 30px #ffffff,
+            0 0 60px #00ffff,
+            0 0 120px #00ffff,
+            0 0 180px #0088ff,
+            0 0 240px #0066ff,
+            inset 0 0 50px #0088ff,
+            inset 0 0 80px #003399;
+    }
+}
+
+@keyframes corePulse {
+    0%, 100% {
+        filter: brightness(1) saturate(1);
+    }
+    50% {
+        filter: brightness(1.3) saturate(1.5);
+    }
+}
+
+@keyframes energyWave {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(0.8);
+        opacity: 0.8;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.4;
+    }
+}
+
+@keyframes coreReflection {
+    0%, 100% {
+        opacity: 0.7;
+        transform: rotate(-45deg) scale(1);
+    }
+    50% {
+        opacity: 0.9;
+        transform: rotate(-45deg) scale(1.1);
+    }
+}
+
+@keyframes rotate {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+@keyframes rotateReverse {
+    from { transform: translate(-50%, -50%) rotate(360deg); }
+    to { transform: translate(-50%, -50%) rotate(0deg); }
+}
+
+@keyframes pulseRing {
+    0%, 100% {
+        opacity: 0.6;
+        transform: translate(-50%, -50%) scale(1);
+    }
+    50% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1.02);
+    }
+}

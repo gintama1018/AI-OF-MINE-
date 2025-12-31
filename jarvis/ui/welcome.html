@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANYA - Welcome</title>
+    <link rel="stylesheet" href="styles/vaporize-text.css">
+    <link rel="stylesheet" href="styles/geometric-hero.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+</head>
+<body style="margin: 0; padding: 0; overflow-x: hidden; font-family: 'Inter', sans-serif;">
+    
+    <!-- Vaporize Text Screen (Welcome Sir) -->
+    <div class="vaporize-container" id="vaporizeContainer">
+        <canvas class="vaporize-canvas" id="vaporizeCanvas"></canvas>
+    </div>
+    
+    <!-- Geometric Landing Hero -->
+    <div id="geometricHero"></div>
+    
+    <!-- Continue to Main UI Button -->
+    <div style="position: fixed; bottom: 40px; right: 40px; z-index: 10001;">
+        <button id="continueBtn" style="
+            padding: 16px 32px;
+            background: linear-gradient(135deg, #E8E8E8 0%, #CFCFCF 100%);
+            border: none;
+            border-radius: 50px;
+            color: #121212;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 32px rgba(232, 232, 232, 0.3);
+        " onmouseover="this.style.transform='scale(1.05)'" onmouseout="this.style.transform='scale(1)'">
+            Continue to ANANYA →
+        </button>
+    </div>
+    
+    <script src="js/vaporize-text.js"></script>
+    <script src="js/geometric-hero.js"></script>
+    <script>
+        // Initialize Vaporize Text Effect
+        const vaporize = new VaporizeText('vaporizeCanvas', {
+            texts: ['WELCOME', 'SIR'],
+            fontSize: 100,
+            fontFamily: 'Space Grotesk, sans-serif',
+            fontWeight: 700,
+            color: 'rgb(232, 232, 232)',
+            spread: 6,
+            density: 7,
+            vaporizeDuration: 2000,
+            fadeInDuration: 1000,
+            waitDuration: 1000,
+            direction: 'left-to-right',
+            alignment: 'center',
+        });
+        
+        // Hide vaporize screen after 8 seconds
+        setTimeout(() => {
+            const container = document.getElementById('vaporizeContainer');
+            container.classList.add('hidden');
+            
+            // Destroy vaporize animation
+            setTimeout(() => {
+                vaporize.destroy();
+            }, 500);
+        }, 8000);
+        
+        // Initialize Geometric Hero
+        setTimeout(() => {
+            const hero = new GeometricHero('geometricHero', {
+                badge: 'ANANYA AI ASSISTANT',
+                title1: 'Your Intelligent',
+                title2: 'Digital Companion',
+                description: 'Experience the future of AI assistance with cutting-edge voice commands, smart automation, and seamless integration.',
+            });
+        }, 8500);
+        
+        // Continue button - Navigate to landing page
+        document.getElementById('continueBtn').addEventListener('click', () => {
+            window.location.href = 'landing.html';
+        });
+    </script>
+</body>
+</html>

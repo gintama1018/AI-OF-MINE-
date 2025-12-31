@@ -1,0 +1,221 @@
+﻿# Create index.html
+@"
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANYA AI | Next-Gen Assistant</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-icon">A</div>
+                    <h1>ANANYA</h1>
+                </div>
+            </div>
+            
+            <nav class="nav-menu">
+                <a href="#" class="nav-item active" data-section="assistant">
+                    <div class="nav-icon">💬</div>
+                    <span>Assistant</span>
+                </a>
+                <a href="#" class="nav-item" data-section="music">
+                    <div class="nav-icon">🎵</div>
+                    <span>Music</span>
+                </a>
+                <a href="#" class="nav-item" data-section="files">
+                    <div class="nav-icon">📁</div>
+                    <span>Files</span>
+                </a>
+                <a href="#" class="nav-item" data-section="code">
+                    <div class="nav-icon">💻</div>
+                    <span>Code</span>
+                </a>
+                <a href="#" class="nav-item" data-section="system">
+                    <div class="nav-icon">⚙️</div>
+                    <span>System</span>
+                </a>
+            </nav>
+            
+            <div class="sidebar-footer">
+                <div class="system-stats">
+                    <div class="stat">
+                        <div class="stat-icon">💻</div>
+                        <div class="stat-text">
+                            <div class="stat-label">CPU</div>
+                            <div class="stat-value" id="cpuStat">0%</div>
+                        </div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-icon">💾</div>
+                        <div class="stat-text">
+                            <div class="stat-label">RAM</div>
+                            <div class="stat-value" id="ramStat">0GB</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-bar">
+                <div class="section-title" id="sectionTitle">Assistant</div>
+                <div class="top-actions">
+                    <div class="time" id="timeStat">00:00</div>
+                </div>
+            </header>
+
+            <!-- Content Sections -->
+            <div class="content">
+                <!-- Assistant Section -->
+                <section class="section active" id="assistant-section">
+                    <div class="assistant-container">
+                        <div class="orb-container">
+                            <div class="orb" id="voiceOrb">
+                                <div class="orb-icon">⚡</div>
+                                <div class="orb-ripples">
+                                    <div class="ripple r1"></div>
+                                    <div class="ripple r2"></div>
+                                    <div class="ripple r3"></div>
+                                </div>
+                            </div>
+                            <div class="orb-label">Click to activate voice</div>
+                        </div>
+
+                        <div class="chat-container" id="chatContainer">
+                            <div class="message system">
+                                <div class="message-content">
+                                    <p>Hello! I'm ANANYA, your AI assistant. How can I help you today?</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="input-container">
+                            <textarea id="userInput" placeholder="Type a message or click the orb to use voice..."></textarea>
+                            <button id="sendBtn">Send</button>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Music Section -->
+                <section class="section" id="music-section">
+                    <div class="section-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Play Music</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Song Name</label>
+                                    <input type="text" id="songInput" placeholder="Enter song name">
+                                </div>
+                                <div class="input-group">
+                                    <label>Platform</label>
+                                    <select id="platformSelect">
+                                        <option value="youtube">YouTube</option>
+                                        <option value="spotify">Spotify</option>
+                                    </select>
+                                </div>
+                                <div class="button-group">
+                                    <button class="btn primary" id="playSongBtn">Play</button>
+                                    <button class="btn" id="pauseSongBtn">Pause</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Files Section -->
+                <section class="section" id="files-section">
+                    <div class="section-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Search Files</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Search Query</label>
+                                    <input type="text" id="fileSearchInput" placeholder="Search for files">
+                                </div>
+                                <button class="btn primary" id="searchFilesBtn">Search</button>
+                                <div class="results-container" id="fileResults"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Code Section -->
+                <section class="section" id="code-section">
+                    <div class="section-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>Execute Code</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="input-group">
+                                    <label>Python Code</label>
+                                    <textarea id="codeInput" placeholder="print('Hello World')" rows="8"></textarea>
+                                </div>
+                                <button class="btn primary" id="executeCodeBtn">Run</button>
+                                <div class="code-output" id="codeOutput"></div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- System Section -->
+                <section class="section" id="system-section">
+                    <div class="section-content">
+                        <div class="card">
+                            <div class="card-header">
+                                <h2>System Control</h2>
+                            </div>
+                            <div class="card-body">
+                                <div class="system-actions">
+                                    <button class="system-btn shutdown" data-action="shutdown">
+                                        <div class="btn-icon">🔴</div>
+                                        <div class="btn-text">Shutdown</div>
+                                    </button>
+                                    <button class="system-btn restart" data-action="restart">
+                                        <div class="btn-icon">🔄</div>
+                                        <div class="btn-text">Restart</div>
+                                    </button>
+                                    <button class="system-btn sleep" data-action="sleep">
+                                        <div class="btn-icon">💤</div>
+                                        <div class="btn-text">Sleep</div>
+                                    </button>
+                                    <button class="system-btn lock" data-action="lock">
+                                        <div class="btn-icon">🔒</div>
+                                        <div class="btn-text">Lock</div>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <!-- Toast Notification -->
+    <div class="toast" id="toast">
+        <div class="toast-content">
+            <div class="toast-icon" id="toastIcon">✅</div>
+            <div class="toast-message" id="toastMessage">Action completed successfully</div>
+        </div>
+        <div class="toast-progress"></div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+</html>
+"@ | Out-File -FilePath "c:\Users\hp\ONE LAST TIME\jarvis\new_ui\templates\index.html" -Encoding UTF8
+
+Write-Host "✅ Premium HTML template created" -ForegroundColor Green

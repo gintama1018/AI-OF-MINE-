@@ -1,0 +1,29 @@
+{
+  "name": "@jarvis/cli",
+  "version": "0.1.0",
+  "description": "CLI tool for JARVIS plugin development",
+  "main": "index.js",
+  "bin": {
+    "jarvis-cli": "./index.js",
+    "jarvis": "./index.js"
+  },
+  "scripts": {
+    "test": "jest"
+  },
+  "dependencies": {
+    "commander": "^11.1.0",
+    "inquirer": "^8.2.6",
+    "chalk": "^4.1.2"
+  },
+  "devDependencies": {
+    "jest": "^29.7.0"
+  },
+  "keywords": [
+    "jarvis",
+    "cli",
+    "plugin",
+    "development"
+  ],
+  "author": "JARVIS Team",
+  "license": "MIT"
+}

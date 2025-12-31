@@ -1,0 +1,198 @@
+/* ==========================================
+   ANANYA UI - Control Center Styles
+   ========================================== */
+
+.control-center {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.5s ease;
+    z-index: 100;
+}
+
+.control-center.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+/* ==========================================
+   Control Center Grid
+   ========================================== */
+.cc-grid {
+    display: grid;
+    grid-template-columns: 350px 1fr 350px;
+    grid-template-rows: 80px 1fr;
+    height: 100vh;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* ==========================================
+   Header
+   ========================================== */
+.cc-header {
+    grid-column: 1 / -1;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0 30px;
+    border: 2px solid #0ff;
+    border-left: 5px solid #0ff;
+    background: rgba(0, 255, 255, 0.03);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+}
+
+.cc-title {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 8px;
+    color: #0ff;
+    text-shadow: 0 0 20px #0ff;
+}
+
+.cc-stats {
+    display: flex;
+    gap: 40px;
+}
+
+.cc-stat {
+    text-align: center;
+}
+
+.cc-stat-value {
+    font-size: 24px;
+    font-weight: 700;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+.cc-stat-label {
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: rgba(0, 255, 255, 0.7);
+    margin-top: 3px;
+}
+
+.cc-close {
+    width: 50px;
+    height: 50px;
+    border: 2px solid #0ff;
+    background: transparent;
+    color: #0ff;
+    font-size: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    clip-path: polygon(30% 0%, 70% 0%, 100% 30%, 100% 70%, 70% 100%, 30% 100%, 0% 70%, 0% 30%);
+}
+
+.cc-close:hover {
+    background: rgba(0, 255, 255, 0.2);
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.6);
+    transform: scale(1.1);
+}
+
+/* ==========================================
+   Panels
+   ========================================== */
+.cc-panel {
+    border: 2px solid #0ff;
+    border-left: 5px solid #0ff;
+    background: rgba(0, 255, 255, 0.02);
+    padding: 25px;
+    overflow-y: auto;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+}
+
+.panel-title {
+    font-size: 18px;
+    letter-spacing: 4px;
+    margin-bottom: 25px;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+    border-bottom: 1px solid #0ff;
+    padding-bottom: 10px;
+}
+
+.cc-center {
+    border: 2px solid #0ff;
+    background: rgba(0, 255, 255, 0.02);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.2);
+}
+
+/* ==========================================
+   List Items
+   ========================================== */
+.list-item {
+    padding: 15px;
+    margin-bottom: 12px;
+    border: 1px solid #0ff;
+    border-left: 3px solid #0ff;
+    background: rgba(0, 255, 255, 0.03);
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.list-item:hover {
+    background: rgba(0, 255, 255, 0.1);
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.4);
+    transform: translateX(5px);
+}
+
+.list-item-title {
+    font-weight: 700;
+    margin-bottom: 5px;
+    color: #0ff;
+    letter-spacing: 2px;
+}
+
+.list-item-desc {
+    font-size: 12px;
+    color: rgba(0, 255, 255, 0.7);
+}
+
+/* ==========================================
+   Stats
+   ========================================== */
+.stat-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+}
+
+.stat-label {
+    font-size: 13px;
+    letter-spacing: 2px;
+    color: rgba(0, 255, 255, 0.7);
+}
+
+.stat-value {
+    font-weight: 700;
+    color: #0ff;
+    text-shadow: 0 0 10px #0ff;
+}
+
+.progress-bar {
+    height: 6px;
+    background: rgba(0, 255, 255, 0.2);
+    margin-top: 8px;
+    position: relative;
+    overflow: hidden;
+}
+
+.progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #0ff, #00ffff);
+    box-shadow: 0 0 10px #0ff;
+    transition: width 0.5s ease;
+}

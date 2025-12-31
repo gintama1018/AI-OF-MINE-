@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANYA - Command Center</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #121212 0%, #2A2A2A 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .command-container {
+            width: 100%;
+            max-width: 800px;
+            text-align: center;
+        }
+        
+        .command-title {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(32px, 6vw, 48px);
+            font-weight: 700;
+            background: linear-gradient(135deg, #FFFFFF 0%, #E8E8E8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 16px;
+        }
+        
+        .command-subtitle {
+            font-size: 18px;
+            color: rgba(207, 207, 207, 0.9);
+            margin-bottom: 48px;
+        }
+        
+        .input-wrapper {
+            position: relative;
+            margin-bottom: 32px;
+        }
+        
+        .command-input {
+            width: 100%;
+            padding: 24px 72px 24px 24px;
+            background: rgba(42, 42, 42, 0.6);
+            border: 2px solid rgba(232, 232, 232, 0.2);
+            border-radius: 16px;
+            color: #F6F6F6;
+            font-family: 'Inter', sans-serif;
+            font-size: 18px;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+        }
+        
+        .command-input:focus {
+            outline: none;
+            border-color: #E8E8E8;
+            box-shadow: 0 0 32px rgba(232, 232, 232, 0.2);
+        }
+        
+        .mic-button {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, #E8E8E8 0%, #CFCFCF 100%);
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .mic-button:hover {
+            transform: translateY(-50%) scale(1.1);
+            box-shadow: 0 8px 24px rgba(232, 232, 232, 0.4);
+        }
+        
+        .mic-button.listening {
+            animation: pulse-mic 1.5s ease-in-out infinite;
+        }
+        
+        .arc-reactor-wrapper {
+            margin-top: 64px;
+        }
+        
+        .arc-reactor-mini {
+            width: 150px;
+            height: 150px;
+            margin: 0 auto;
+            position: relative;
+            cursor: pointer;
+            transition: transform 0.3s ease;
+        }
+        
+        .arc-reactor-mini:hover {
+            transform: scale(1.1);
+        }
+        
+        .reactor-core-mini {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle, #E8E8E8 0%, #CFCFCF 50%, transparent 70%);
+            animation: pulse-reactor 3s ease-in-out infinite;
+            box-shadow: 0 0 60px rgba(232, 232, 232, 0.4),
+                        inset 0 0 40px rgba(232, 232, 232, 0.2);
+        }
+        
+        .reactor-label {
+            margin-top: 24px;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 16px;
+            color: #CFCFCF;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 12px;
+            margin-bottom: 48px;
+            max-width: 100%;
+        }
+        
+        .quick-action-btn {
+            background: rgba(42, 42, 42, 0.6);
+            border: 1px solid rgba(232, 232, 232, 0.2);
+            border-radius: 12px;
+            padding: 20px;
+            color: #F6F6F6;
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(20px);
+            text-align: center;
+        }
+        
+        .quick-action-btn:hover {
+            border-color: #E8E8E8;
+            background: rgba(42, 42, 42, 0.9);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(232, 232, 232, 0.2);
+        }
+        
+        .quick-action-btn .icon {
+            font-size: 32px;
+            margin-bottom: 8px;
+            display: block;
+        }
+        
+        .quick-action-btn .label {
+            display: block;
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #CFCFCF;
+        }
+        
+        @keyframes pulse-reactor {
+            0%, 100% {
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.7;
+                transform: scale(1.05);
+            }
+        }
+        
+        @keyframes pulse-mic {
+            0%, 100% {
+                box-shadow: 0 0 0 0 rgba(0, 217, 255, 0.7);
+            }
+            50% {
+                box-shadow: 0 0 0 20px rgba(0, 217, 255, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="command-container">
+        <h1 class="command-title">How can I help you?</h1>
+        <p class="command-subtitle">Type a command or use voice input</p>
+        
+        <!-- Command Examples -->
+        <div style="margin-bottom: 32px; text-align: left; background: rgba(42, 42, 42, 0.4); padding: 20px; border-radius: 12px; border: 1px solid rgba(232, 232, 232, 0.1);">
+            <h3 style="font-family: 'Space Grotesk', sans-serif; font-size: 16px; color: #CFCFCF; margin-bottom: 12px;">💡 Try these commands:</h3>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 8px; font-size: 13px; color: #A8A8A8;">
+                <div>• "play lofi music"</div>
+                <div>• "open YouTube"</div>
+                <div>• "send whatsapp to [name]"</div>
+                <div>• "search google for AI"</div>
+                <div>• "take screenshot"</div>
+                <div>• "what's the weather"</div>
+                <div>• "launch notepad"</div>
+                <div>• "system stats"</div>
+                <div>• "open gmail"</div>
+                <div>• "increase volume"</div>
+                <div>• "search youtube for..."</div>
+                <div>• "open github"</div>
+            </div>
+        </div>
+        
+        <!-- Quick Actions -->
+        <div class="quick-actions">
+            <button class="quick-action-btn" onclick="quickCommand('play lofi music')">
+                <span class="icon">🎵</span>
+                <span class="label">Music</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('open youtube')">
+                <span class="icon">📺</span>
+                <span class="label">YouTube</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('open whatsapp')">
+                <span class="icon">💬</span>
+                <span class="label">WhatsApp</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('open gmail')">
+                <span class="icon">📧</span>
+                <span class="label">Gmail</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('search google for news')">
+                <span class="icon">🔍</span>
+                <span class="label">Google</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('take screenshot')">
+                <span class="icon">📸</span>
+                <span class="label">Screenshot</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('system stats')">
+                <span class="icon">⚙️</span>
+                <span class="label">System</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('launch calculator')">
+                <span class="icon">🔢</span>
+                <span class="label">Calculator</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('launch notepad')">
+                <span class="icon">📝</span>
+                <span class="label">Notepad</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('open github')">
+                <span class="icon">🐙</span>
+                <span class="label">GitHub</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('increase volume')">
+                <span class="icon">🔊</span>
+                <span class="label">Volume Up</span>
+            </button>
+            <button class="quick-action-btn" onclick="quickCommand('mute volume')">
+                <span class="icon">🔇</span>
+                <span class="label">Mute</span>
+            </button>
+        </div>
+        
+        <div class="input-wrapper">
+            <input 
+                type="text" 
+                class="command-input" 
+                id="commandInput"
+                placeholder="Ask me anything..."
+                onkeypress="handleEnter(event)"
+            />
+            <button class="mic-button" id="micButton" onclick="toggleVoice()">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                </svg>
+            </button>
+        </div>
+        
+        <div class="arc-reactor-wrapper">
+            <div class="arc-reactor-mini" onclick="window.location.href='index.html'">
+                <div class="reactor-core-mini"></div>
+            </div>
+            <div class="reactor-label">Click to enter main system</div>
+        </div>
+    </div>
+    
+    <script>
+        let isListening = false;
+        
+        function quickCommand(command) {
+            document.getElementById('commandInput').value = command;
+            processCommand(command);
+        }
+        
+        function toggleVoice() {
+            const micButton = document.getElementById('micButton');
+            isListening = !isListening;
+            
+            if (isListening) {
+                micButton.classList.add('listening');
+                startVoiceRecognition();
+            } else {
+                micButton.classList.remove('listening');
+                stopVoiceRecognition();
+            }
+        }
+        
+        function startVoiceRecognition() {
+            if ('webkitSpeechRecognition' in window) {
+                const recognition = new webkitSpeechRecognition();
+                recognition.continuous = false;
+                recognition.lang = 'en-US';
+                
+                recognition.onresult = function(event) {
+                    const transcript = event.results[0][0].transcript;
+                    document.getElementById('commandInput').value = transcript;
+                    processCommand(transcript);
+                };
+                
+                recognition.start();
+                window.currentRecognition = recognition;
+            } else {
+                alert('Voice recognition not supported in this browser');
+            }
+        }
+        
+        function stopVoiceRecognition() {
+            if (window.currentRecognition) {
+                window.currentRecognition.stop();
+            }
+        }
+        
+        function handleEnter(event) {
+            if (event.key === 'Enter') {
+                const command = event.target.value;
+                processCommand(command);
+            }
+        }
+        
+        function processCommand(command) {
+            console.log('Processing command:', command);
+            
+            if (!command.trim()) return;
+            
+            // Show loading state
+            const inputEl = document.getElementById('commandInput');
+            inputEl.disabled = true;
+            inputEl.placeholder = 'Processing...';
+            
+            // Send command to backend
+            fetch('http://127.0.0.1:5000/api/command', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json',
+                },
+                body: JSON.stringify({ command: command })
+            })
+            .then(response => response.json())
+            .then(data => {
+                console.log('✅ Command response:', data);
+                
+                // Show response
+                if (data.status === 'success') {
+                    showNotification('✅ ' + (data.message || 'Command executed successfully'), 'success');
+                    
+                    // Clear input after successful command
+                    inputEl.value = '';
+                    
+                    // If it's a navigation command, redirect
+                    if (command.toLowerCase().includes('open') || 
+                        command.toLowerCase().includes('launch')) {
+                        setTimeout(() => {
+                            window.location.href = 'index.html';
+                        }, 1500);
+                    }
+                } else {
+                    showNotification('⚠️ ' + (data.error || 'Command failed'), 'error');
+                }
+            })
+            .catch(error => {
+                console.error('❌ Command error:', error);
+                showNotification('❌ Backend connection failed. Make sure server is running.', 'error');
+            })
+            .finally(() => {
+                inputEl.disabled = false;
+                inputEl.placeholder = 'Type a command or ask me anything...';
+            });
+        }
+        
+        function showNotification(message, type = 'info') {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                top: 20px;
+                right: 20px;
+                background: ${type === 'success' ? 'linear-gradient(135deg, #8FBC8F 0%, #5F9C5F 100%)' : 
+                           type === 'error' ? 'linear-gradient(135deg, #CD5C5C 0%, #8B3A3A 100%)' : 
+                           'linear-gradient(135deg, #E8E8E8 0%, #CFCFCF 100%)'};
+                color: ${type === 'info' ? '#121212' : '#F6F6F6'};
+                padding: 16px 24px;
+                border-radius: 12px;
+                box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+                z-index: 10000;
+                font-family: 'Space Grotesk', sans-serif;
+                font-weight: 600;
+                animation: slideIn 0.3s ease-out;
+            `;
+            notification.textContent = message;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.animation = 'slideOut 0.3s ease-out';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+    </script>
+    <style>
+        @keyframes slideIn {
+            from {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+        @keyframes slideOut {
+            from {
+                transform: translateX(0);
+                opacity: 1;
+            }
+            to {
+                transform: translateX(400px);
+                opacity: 0;
+            }
+        }
+    </style>
+</body>
+</html>

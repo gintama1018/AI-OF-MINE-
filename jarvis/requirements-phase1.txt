@@ -1,0 +1,44 @@
+# 📦 Phase 1 Dependencies
+
+## Core AI/ML
+google-generativeai>=0.3.0      # Google Gemini
+openai>=1.0.0                    # OpenAI GPT-4
+anthropic>=0.7.0                 # Claude (optional)
+
+## Speech Recognition
+openai-whisper>=20231117         # Local STT
+deepgram-sdk>=2.0.0             # Cloud STT (optional)
+
+## Text-to-Speech
+elevenlabs>=0.2.0               # Cloud TTS (optional)
+TTS>=0.20.0                     # Coqui local TTS
+
+## Wake Word Detection
+pvporcupine>=2.2.0              # Porcupine wake word
+
+## Voice Activity Detection
+webrtcvad>=2.0.10               # WebRTC VAD
+torch>=2.0.0                    # For Silero VAD (optional)
+torchaudio>=2.0.0               # Audio processing (optional)
+
+## Audio Processing
+pyaudio>=0.2.13                 # Audio I/O
+sounddevice>=0.4.6              # Alternative audio I/O
+pydub>=0.25.1                   # Audio manipulation
+numpy>=1.24.0                   # Numerical operations
+
+## NLP & Entity Extraction
+spacy>=3.7.0                    # NLP processing
+transformers>=4.35.0            # Transformer models (optional)
+sentence-transformers>=2.2.0    # Embeddings (optional)
+
+## Utilities
+python-dotenv>=1.0.0            # Environment variables
+pydantic>=2.0.0                 # Data validation
+asyncio>=3.4.3                  # Async support
+aiofiles>=23.0.0                # Async file I/O
+
+## Development
+pytest>=7.4.0                   # Testing
+pytest-asyncio>=0.21.0          # Async testing
+black>=23.11.0                  # Code formatting

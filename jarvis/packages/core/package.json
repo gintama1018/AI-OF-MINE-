@@ -1,0 +1,13 @@
+{
+  "name": "@jarvis/core",
+  "version": "0.1.0",
+  "description": "Core orchestration for JARVIS",
+  "main": "index.js",
+  "scripts": {
+    "test": "jest",
+    "lint": "eslint ."
+  },
+  "keywords": ["jarvis", "core", "orchestration"],
+  "author": "JARVIS Team",
+  "license": "MIT"
+}

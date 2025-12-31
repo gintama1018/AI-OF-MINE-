@@ -1,0 +1,70 @@
+app:
+  name: JARVIS
+  version: 0.1.0
+  environment: development
+  port: 3000
+  api_port: 8000
+
+ai:
+  llm_provider: openai
+  llm_model: gpt-4-turbo-preview
+  temperature: 0.7
+  max_tokens: 2000
+  
+  stt_provider: whisper
+  stt_model: base
+  stt_language: en
+  
+  tts_provider: elevenlabs
+  tts_voice_id: default
+
+database:
+  url: postgresql://jarvis:password@localhost:5432/jarvis
+  pool_size: 20
+  max_overflow: 10
+
+redis:
+  url: redis://localhost:6379/0
+  queue_db: 1
+  cache_db: 2
+
+security:
+  jwt_secret: ${JWT_SECRET}
+  jwt_algorithm: HS256
+  jwt_expiration: 3600
+  encryption_key: ${ENCRYPTION_KEY}
+
+vector_db:
+  provider: qdrant
+  url: http://localhost:6333
+  api_key: null
+
+plugins:
+  sandbox_enabled: true
+  timeout: 30000
+  max_memory: 512m
+  max_cpu: 0.5
+
+features:
+  voice_activation: true
+  local_mode: false
+  offline_fallback: true
+  telemetry: true
+  analytics: false
+
+voice:
+  wake_word: jarvis
+  wake_word_sensitivity: 0.7
+  hotkey: Ctrl+Shift+J
+  push_to_talk: false
+
+performance:
+  stt_mode: hybrid
+  tts_mode: cloud
+  response_cache_enabled: true
+  response_cache_ttl: 86400
+
+logging:
+  level: info
+  format: json
+  sentry_dsn: null

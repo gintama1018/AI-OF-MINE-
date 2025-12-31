@@ -1,0 +1,23 @@
+{
+  "name": "ananya-ui",
+  "version": "3.0.0",
+  "description": "Arc Reactor UI for ANANYA AI Assistant",
+  "main": "index.html",
+  "scripts": {
+    "start": "python server.py",
+    "serve": "python server.py",
+    "dev": "python server.py"
+  },
+  "keywords": [
+    "ananya",
+    "ai-assistant",
+    "arc-reactor",
+    "ui",
+    "iron-man",
+    "cyberpunk"
+  ],
+  "author": "ANANYA Team",
+  "license": "MIT",
+  "dependencies": {},
+  "devDependencies": {}
+}

@@ -1,0 +1,244 @@
+/* ============================================
+   PREDICTIVE AI SUGGESTIONS PANEL STYLES
+   ============================================ */
+
+.suggestion-panel {
+    position: fixed;
+    bottom: 150px;
+    left: 20px;
+    width: 320px;
+    background: rgba(0, 20, 40, 0.95);
+    border: 2px solid var(--primary-color, #00ffff);
+    border-radius: 15px;
+    padding: 15px;
+    z-index: 999;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+    animation: slideInLeft 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    transition: all 0.3s ease;
+}
+
+@keyframes slideInLeft {
+    from {
+        transform: translateX(-350px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.suggestion-panel.collapsed .suggestion-content {
+    display: none;
+}
+
+.suggestion-panel.collapsed {
+    width: auto;
+}
+
+.suggestion-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid rgba(0, 255, 255, 0.3);
+}
+
+.suggestion-title {
+    font-family: 'Orbitron', monospace;
+    font-size: 12px;
+    letter-spacing: 2px;
+    color: var(--primary-color, #00ffff);
+    text-shadow: 0 0 10px var(--primary-color, #00ffff);
+}
+
+.suggestion-close {
+    background: none;
+    border: 1px solid var(--primary-color, #00ffff);
+    color: var(--primary-color, #00ffff);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.suggestion-close:hover {
+    background: rgba(0, 255, 255, 0.2);
+    transform: rotate(180deg);
+}
+
+.suggestion-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 300px;
+    overflow-y: auto;
+}
+
+.suggestion-content::-webkit-scrollbar {
+    width: 4px;
+}
+
+.suggestion-content::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.3);
+}
+
+.suggestion-content::-webkit-scrollbar-thumb {
+    background: var(--primary-color, #00ffff);
+    border-radius: 2px;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background: rgba(0, 0, 0, 0.3);
+    border: 1px solid rgba(0, 255, 255, 0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    position: relative;
+    overflow: hidden;
+}
+
+.suggestion-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0;
+    background: var(--primary-color, #00ffff);
+    opacity: 0.1;
+    transition: width 0.3s ease;
+}
+
+.suggestion-item:hover::before {
+    width: 100%;
+}
+
+.suggestion-item:hover {
+    border-color: var(--primary-color, #00ffff);
+    transform: translateX(5px);
+    box-shadow: 0 0 15px rgba(0, 255, 255, 0.3);
+}
+
+.suggestion-item.priority-high {
+    border-left: 3px solid #ff4444;
+    background: rgba(255, 68, 68, 0.05);
+}
+
+.suggestion-item.priority-medium {
+    border-left: 3px solid #ffaa00;
+    background: rgba(255, 170, 0, 0.05);
+}
+
+.suggestion-item.priority-low {
+    border-left: 3px solid #00ff88;
+    background: rgba(0, 255, 136, 0.05);
+}
+
+.suggestion-icon {
+    font-size: 20px;
+    filter: drop-shadow(0 0 3px currentColor);
+    flex-shrink: 0;
+}
+
+.suggestion-text {
+    font-size: 11px;
+    color: var(--primary-color, #00ffff);
+    line-height: 1.4;
+    flex: 1;
+}
+
+.suggestion-arrow {
+    font-size: 14px;
+    color: var(--primary-color, #00ffff);
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s ease;
+}
+
+.suggestion-item:hover .suggestion-arrow {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Suggestion Feedback Toast */
+.suggestion-feedback {
+    position: fixed;
+    bottom: 120px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 20, 40, 0.95);
+    border: 2px solid var(--primary-color, #00ffff);
+    border-radius: 8px;
+    padding: 10px 20px;
+    color: var(--primary-color, #00ffff);
+    font-size: 12px;
+    font-family: 'Orbitron', monospace;
+    box-shadow: 0 0 20px rgba(0, 255, 255, 0.5);
+    animation: feedbackSlide 2s ease-in-out;
+    z-index: 10000;
+}
+
+@keyframes feedbackSlide {
+    0% {
+        transform: translateX(-50%) translateY(50px);
+        opacity: 0;
+    }
+    10%, 90% {
+        transform: translateX(-50%) translateY(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-50%) translateY(-50px);
+        opacity: 0;
+    }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .suggestion-panel {
+        width: calc(100% - 40px);
+        left: 20px;
+        bottom: 100px;
+    }
+}
+
+/* Animation for new suggestions */
+.suggestion-item {
+    animation: suggestionAppear 0.3s ease-out;
+}
+
+@keyframes suggestionAppear {
+    from {
+        transform: translateX(-30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Pulse animation for high priority */
+.suggestion-item.priority-high {
+    animation: suggestionAppear 0.3s ease-out, highPriorityPulse 2s ease-in-out infinite;
+}
+
+@keyframes highPriorityPulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(255, 68, 68, 0.4);
+    }
+    50% {
+        box-shadow: 0 0 15px rgba(255, 68, 68, 0.6);
+    }
+}

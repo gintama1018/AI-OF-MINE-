@@ -1,0 +1,152 @@
+/* ==========================================
+   ANANYA UI - Arc Reactor Styles
+   ========================================== */
+
+.arc-reactor-container {
+    position: relative;
+    width: 400px;
+    height: 400px;
+}
+
+.arc-reactor {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 300px;
+    height: 300px;
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+
+.arc-reactor:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* ==========================================
+   Reactor Core
+   ========================================== */
+.reactor-core {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 30%, #0ff, #007a8a 60%, transparent);
+    box-shadow: 
+        0 0 40px #0ff,
+        0 0 80px #0ff,
+        inset 0 0 40px #0ff;
+    animation: corePulse 2s ease-in-out infinite;
+}
+
+@keyframes corePulse {
+    0%, 100% { 
+        transform: translate(-50%, -50%) scale(1);
+        box-shadow: 0 0 40px #0ff, 0 0 80px #0ff, inset 0 0 40px #0ff;
+    }
+    50% { 
+        transform: translate(-50%, -50%) scale(1.05);
+        box-shadow: 0 0 60px #0ff, 0 0 120px #0ff, inset 0 0 60px #0ff;
+    }
+}
+
+/* ==========================================
+   Reactor Rings
+   ========================================== */
+.reactor-ring {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    border: 2px solid #0ff;
+    border-radius: 50%;
+    box-shadow: 0 0 15px #0ff;
+}
+
+.ring-1 { 
+    width: 200px; 
+    height: 200px; 
+    animation: rotateRing 8s linear infinite;
+}
+
+.ring-2 { 
+    width: 250px; 
+    height: 250px; 
+    animation: rotateRing 12s linear infinite reverse;
+    opacity: 0.7;
+}
+
+.ring-3 { 
+    width: 300px; 
+    height: 300px; 
+    animation: rotateRing 16s linear infinite;
+    opacity: 0.5;
+}
+
+@keyframes rotateRing {
+    from { transform: translate(-50%, -50%) rotate(0deg); }
+    to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* ==========================================
+   Reactor Segments
+   ========================================== */
+.reactor-segment {
+    position: absolute;
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 50px solid #0ff;
+    top: 50%;
+    left: 50%;
+    transform-origin: center 60px;
+    opacity: 0.6;
+    filter: drop-shadow(0 0 8px #0ff);
+}
+
+/* ==========================================
+   Interactive Ripple Effect
+   ========================================== */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    border: 2px solid #0ff;
+    pointer-events: none;
+    animation: rippleEffect 1s ease-out;
+    opacity: 0;
+}
+
+@keyframes rippleEffect {
+    0% {
+        width: 0;
+        height: 0;
+        opacity: 1;
+    }
+    100% {
+        width: 200px;
+        height: 200px;
+        opacity: 0;
+    }
+}
+
+/* ==========================================
+   Center Reactor (Control Center)
+   ========================================== */
+.center-reactor {
+    width: 250px;
+    height: 250px;
+    position: relative;
+}
+
+.center-reactor .reactor-core {
+    width: 120px;
+    height: 120px;
+}
+
+.center-reactor .ring-1 { width: 160px; height: 160px; }
+.center-reactor .ring-2 { width: 200px; height: 200px; }
+.center-reactor .ring-3 { width: 240px; height: 240px; }

@@ -1,0 +1,27 @@
+{
+  "tasks": [
+    {
+      "task_id": "task_1_1759927959",
+      "name": "Auto: Test notification",
+      "schedule_type": "ScheduleType.INTERVAL",
+      "schedule_value": "5m",
+      "command": "Test notification",
+      "enabled": true,
+      "last_run": null,
+      "next_run": "2025-10-08T18:27:39.154138",
+      "run_count": 0
+    },
+    {
+      "task_id": "task_2_1759927959",
+      "name": "Auto: Morning reminder",
+      "schedule_type": "ScheduleType.DAILY",
+      "schedule_value": "09:00",
+      "command": "Morning reminder",
+      "enabled": true,
+      "last_run": null,
+      "next_run": "2025-10-09T09:00:00.156147",
+      "run_count": 0
+    }
+  ],
+  "updated_at": "2025-10-08T18:22:39.156288"
+}

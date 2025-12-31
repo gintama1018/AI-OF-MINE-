@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ANANYA - Function Tests</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Courier New', monospace;
+            background: #121212;
+            color: #F6F6F6;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        h1 {
+            color: #E8E8E8;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
+        
+        .test-section {
+            background: #1A1A1A;
+            border: 1px solid #2A2A2A;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .test-section h2 {
+            color: #CFCFCF;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        .test-btn {
+            background: linear-gradient(135deg, #E8E8E8 0%, #CFCFCF 100%);
+            color: #121212;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(232, 232, 232, 0.3);
+        }
+        
+        .result {
+            margin-top: 10px;
+            padding: 10px;
+            border-radius: 4px;
+            font-size: 14px;
+        }
+        
+        .result.success {
+            background: #2d5016;
+            border-left: 4px solid #8FBC8F;
+        }
+        
+        .result.error {
+            background: #4a1616;
+            border-left: 4px solid #CD5C5C;
+        }
+        
+        .result.info {
+            background: #1A2A3A;
+            border-left: 4px solid #4A90E2;
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: bold;
+            margin-left: 10px;
+        }
+        
+        .status.online {
+            background: #8FBC8F;
+            color: #121212;
+        }
+        
+        .status.offline {
+            background: #CD5C5C;
+            color: #F6F6F6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 ANANYA - FUNCTION TESTS</h1>
+        
+        <!-- Backend Status -->
+        <div class="test-section">
+            <h2>🔌 Backend Connection <span id="backendStatus" class="status offline">OFFLINE</span></h2>
+            <button class="test-btn" onclick="testBackendConnection()">Test Connection</button>
+            <button class="test-btn" onclick="testSystemStats()">Get System Stats</button>
+            <div id="backendResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- AI Commands -->
+        <div class="test-section">
+            <h2>🤖 AI Assistant</h2>
+            <button class="test-btn" onclick="testAIChat('Hello, how are you?')">Test AI Chat</button>
+            <button class="test-btn" onclick="testCommand('What is 2+2?')">Test Command Processing</button>
+            <div id="aiResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- System Control -->
+        <div class="test-section">
+            <h2>⚙️ System Control</h2>
+            <button class="test-btn" onclick="testSystemControl('volume', 'get')">Get Volume</button>
+            <button class="test-btn" onclick="testSystemControl('screenshot', 'take')">Take Screenshot</button>
+            <div id="systemResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- App Control -->
+        <div class="test-section">
+            <h2>📱 Application Control</h2>
+            <button class="test-btn" onclick="testAppList()">List Running Apps</button>
+            <button class="test-btn" onclick="testAppLaunch('notepad')">Launch Notepad</button>
+            <button class="test-btn" onclick="testAppLaunch('calc')">Launch Calculator</button>
+            <div id="appResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Browser Automation -->
+        <div class="test-section">
+            <h2>🌐 Browser Automation</h2>
+            <button class="test-btn" onclick="testBrowser('open', 'https://www.google.com')">Open Google</button>
+            <button class="test-btn" onclick="testYouTube('lofi music')">YouTube Search</button>
+            <div id="browserResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Music Control -->
+        <div class="test-section">
+            <h2>🎵 Music Control</h2>
+            <button class="test-btn" onclick="testMusic('play', 'lofi hip hop')">Play Music</button>
+            <button class="test-btn" onclick="testMusic('pause')">Pause</button>
+            <button class="test-btn" onclick="testMusic('stop')">Stop</button>
+            <div id="musicResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Analytics -->
+        <div class="test-section">
+            <h2>📊 Analytics</h2>
+            <button class="test-btn" onclick="testAnalytics()">Get Analytics</button>
+            <div id="analyticsResult" class="result" style="display:none;"></div>
+        </div>
+        
+        <!-- Run All Tests -->
+        <div class="test-section">
+            <h2>🚀 Run All Tests</h2>
+            <button class="test-btn" onclick="runAllTests()" style="background: linear-gradient(135deg, #8FBC8F 0%, #5F9C5F 100%); color: white;">
+                ▶ RUN ALL TESTS
+            </button>
+            <div id="allTestsResult" class="result" style="display:none;"></div>
+        </div>
+    </div>
+    
+    <script>
+        const API_BASE = 'http://127.0.0.1:5000';
+        
+        function showResult(elementId, message, type = 'info') {
+            const el = document.getElementById(elementId);
+            el.className = `result ${type}`;
+            el.style.display = 'block';
+            el.innerHTML = message;
+        }
+        
+        async function apiCall(endpoint, method = 'GET', data = null) {
+            try {
+                const options = {
+                    method: method,
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                };
+                
+                if (data && method !== 'GET') {
+                    options.body = JSON.stringify(data);
+                }
+                
+                const response = await fetch(`${API_BASE}${endpoint}`, options);
+                const result = await response.json();
+                return { success: true, data: result };
+            } catch (error) {
+                return { success: false, error: error.message };
+            }
+        }
+        
+        // Backend Tests
+        async function testBackendConnection() {
+            showResult('backendResult', '⏳ Testing connection...', 'info');
+            const result = await apiCall('/api/stats');
+            
+            if (result.success) {
+                document.getElementById('backendStatus').className = 'status online';
+                document.getElementById('backendStatus').textContent = 'ONLINE';
+                showResult('backendResult', '✅ Backend connected successfully!', 'success');
+            } else {
+                document.getElementById('backendStatus').className = 'status offline';
+                document.getElementById('backendStatus').textContent = 'OFFLINE';
+                showResult('backendResult', `❌ Connection failed: ${result.error}`, 'error');
+            }
+        }
+        
+        async function testSystemStats() {
+            showResult('backendResult', '⏳ Fetching system stats...', 'info');
+            const result = await apiCall('/api/stats');
+            
+            if (result.success) {
+                const data = result.data;
+                const html = `
+                    ✅ <strong>System Stats:</strong><br>
+                    CPU: ${data.cpu}%<br>
+                    RAM: ${data.ram}%<br>
+                    Uptime: ${Math.floor(data.uptime / 60)} minutes
+                `;
+                showResult('backendResult', html, 'success');
+            } else {
+                showResult('backendResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // AI Tests
+        async function testAIChat(message) {
+            showResult('aiResult', '⏳ Sending to AI...', 'info');
+            const result = await apiCall('/api/ai/chat', 'POST', { message: message });
+            
+            if (result.success) {
+                showResult('aiResult', `✅ AI Response: ${result.data.response || result.data.message}`, 'success');
+            } else {
+                showResult('aiResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        async function testCommand(command) {
+            showResult('aiResult', '⏳ Processing command...', 'info');
+            const result = await apiCall('/api/command', 'POST', { command: command });
+            
+            if (result.success) {
+                showResult('aiResult', `✅ Command processed: ${result.data.message || 'Success'}`, 'success');
+            } else {
+                showResult('aiResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // System Tests
+        async function testSystemControl(action, operation) {
+            showResult('systemResult', '⏳ Executing system command...', 'info');
+            const result = await apiCall('/api/system', 'POST', { 
+                action: action,
+                operation: operation
+            });
+            
+            if (result.success) {
+                showResult('systemResult', `✅ ${action} ${operation}: ${JSON.stringify(result.data)}`, 'success');
+            } else {
+                showResult('systemResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // App Tests
+        async function testAppList() {
+            showResult('appResult', '⏳ Getting app list...', 'info');
+            const result = await apiCall('/api/app/list');
+            
+            if (result.success) {
+                const apps = result.data.apps || [];
+                showResult('appResult', `✅ Found ${apps.length} running apps`, 'success');
+            } else {
+                showResult('appResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        async function testAppLaunch(appName) {
+            showResult('appResult', `⏳ Launching ${appName}...`, 'info');
+            const result = await apiCall('/api/app/launch', 'POST', { app_name: appName });
+            
+            if (result.success) {
+                showResult('appResult', `✅ ${appName} launched successfully!`, 'success');
+            } else {
+                showResult('appResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Browser Tests
+        async function testBrowser(action, url) {
+            showResult('browserResult', `⏳ Opening ${url}...`, 'info');
+            const result = await apiCall('/api/browser/open', 'POST', { url: url });
+            
+            if (result.success) {
+                showResult('browserResult', `✅ Browser opened: ${url}`, 'success');
+            } else {
+                showResult('browserResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        async function testYouTube(query) {
+            showResult('browserResult', `⏳ Searching YouTube for: ${query}...`, 'info');
+            const result = await apiCall('/api/browser/youtube', 'POST', { query: query });
+            
+            if (result.success) {
+                showResult('browserResult', `✅ YouTube opened with: ${query}`, 'success');
+            } else {
+                showResult('browserResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Music Tests
+        async function testMusic(action, query = '') {
+            showResult('musicResult', `⏳ Music ${action}...`, 'info');
+            const result = await apiCall('/api/music', 'POST', { 
+                action: action,
+                query: query
+            });
+            
+            if (result.success) {
+                showResult('musicResult', `✅ Music ${action} successful!`, 'success');
+            } else {
+                showResult('musicResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Analytics Tests
+        async function testAnalytics() {
+            showResult('analyticsResult', '⏳ Fetching analytics...', 'info');
+            const result = await apiCall('/api/analytics');
+            
+            if (result.success) {
+                const data = result.data;
+                const html = `
+                    ✅ <strong>Analytics:</strong><br>
+                    Total Commands: ${data.total_commands || 0}<br>
+                    Session Time: ${data.session_time || 0} min
+                `;
+                showResult('analyticsResult', html, 'success');
+            } else {
+                showResult('analyticsResult', `❌ Failed: ${result.error}`, 'error');
+            }
+        }
+        
+        // Run All Tests
+        async function runAllTests() {
+            showResult('allTestsResult', '🚀 Running all tests...', 'info');
+            
+            let passed = 0;
+            let failed = 0;
+            
+            const tests = [
+                { name: 'Backend Connection', fn: testBackendConnection },
+                { name: 'System Stats', fn: testSystemStats },
+                { name: 'App List', fn: testAppList },
+                { name: 'Analytics', fn: testAnalytics }
+            ];
+            
+            for (const test of tests) {
+                try {
+                    await test.fn();
+                    passed++;
+                } catch (error) {
+                    failed++;
+                }
+                await new Promise(resolve => setTimeout(resolve, 500));
+            }
+            
+            const html = `
+                ✅ <strong>Tests Complete!</strong><br>
+                Passed: ${passed}<br>
+                Failed: ${failed}<br>
+                Total: ${tests.length}
+            `;
+            showResult('allTestsResult', html, passed > failed ? 'success' : 'error');
+        }
+        
+        // Auto-test connection on load
+        window.addEventListener('load', () => {
+            setTimeout(testBackendConnection, 1000);
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,36 @@
+"""
+🎯 JARVIS - Complete Automation Requirements
+Install all dependencies with: pip install -r requirements.txt
+"""
+
+# Core Framework
+flask==3.1.2
+psutil==6.1.1
+
+# Browser Automation
+selenium==4.x
+webdriver-manager==4.x
+
+# System Control
+pyautogui==0.9.54
+pyperclip==1.9.0
+
+# Voice & Notifications
+pyttsx3==2.99
+win10toast==0.9
+
+# AI & Translation
+requests==2.32.5
+
+# Image Processing
+Pillow==11.3.0
+
+# Scheduling
+schedule==1.2.2
+
+# Optional Advanced Features (install if needed)
+# opencv-python  # For advanced screen recording
+# pypdf2  # For PDF manipulation
+# python-docx  # For Word document generation
+# openpyxl  # For Excel generation
+# beautifulsoup4  # For web scraping

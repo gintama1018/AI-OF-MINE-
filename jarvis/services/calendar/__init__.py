@@ -1,0 +1,1 @@
+"""Calendar automation services."""
